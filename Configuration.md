@@ -50,3 +50,20 @@ Notes:
 - The certificate and certificate chain can be DER or PEM encoded. They must be local paths pointing to an existing file that contains the certificate and chain.
 
 # policies (`--policies`)
+
+The policy mapping is a YAML file containing a map of policies to be loaded by the policy server. The file looks as follows:
+
+```yaml
+psp-apparmor:
+  url: registry://ghcr.io/kubewarden/policies/psp-apparmor:v0.1.3
+psp-capabilities:
+  url: registry://ghcr.io/kubewarden/policies/psp-capabilities:v0.1.2
+  settings:
+    allowed_capabilities: ["*"]
+    required_drop_capabilities: ["KILL"]
+```
+
+Notes:
+
+- Top level keys refer to the name of the instantiation of a policy. A policy can be repeated multiple times in several instantiations.
+- `settings` is a free form map forwarded to the policy. What settings the policy supports is up to the policy author and to what the policy documents.
