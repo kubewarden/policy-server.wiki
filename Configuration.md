@@ -33,10 +33,10 @@ The sources file is a YAML file that contains information about valid ways to ve
 ```yaml
 insecure_sources:
   - local-registry.dev.my-company.com
-  - other-local-registry.dev.my-company.com
+  - "other-local-registry.dev.my-company.com:5001"
 source_authorities:
   "internal-registry.dev.my-company.com": /local/path/to/internal-registry-dev-mycompany-com.pki
-  "other-internal-registry.dev.my-company.com": /local/path/to/other-internal-registry-dev-mycompany-com.pki
+  "other-internal-registry.dev.my-company.com:5001": /local/path/to/other-internal-registry-dev-mycompany-com.pki
 ```
 
 Notes:
