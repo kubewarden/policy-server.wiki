@@ -47,6 +47,6 @@ Notes:
   - Try to download without TLS
 - Either `insecure_sources` or `source_authorities` has to be provided. Both can be provided if needed.
 - Each key will be requested strictly by the `host` in the URL. This `host` may contain a port if the policy module URI has a `host:port` form.
-- The certificate and certificate chain can be DER or PEM encoded.
+- The certificate and certificate chain can be DER or PEM encoded. They must be local paths pointing to an existing file that contains the certificate and chain.
 
 # policies (`--policies`)
