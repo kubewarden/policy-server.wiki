@@ -24,6 +24,7 @@ Notes:
 
 - Each key will be requested strictly by the `host` in the URL. This `host` may contain a port if the policy module URI has a `host:port` form.
 - This file *only* honors the `auths` key as opposes to the original `docker-config-json` file that contains, for instance, `HttpHeaders`. Keys other than `"auths"` in the toplevel object will be ignored.
+- The `<some base64>` is the string `username:password` (where `password` is usually a token), base-64 encoded, as `docker login` produces.
 
 # sources-path (`--sources-path`)
 
