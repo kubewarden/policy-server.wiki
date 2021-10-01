@@ -1,0 +1,51 @@
+The `policy-server` component has some key configuration files that have a well defined format.
+
+# docker-config-json (`--docker-config-json-path`)
+
+This file mimics the common `docker-config-json (5)` configuration file. It is used to instruct the `policy-server` authentication details for OCI registries. Its format is as follows:
+
+```json
+{
+  "auths": {
+    "internal-registry.dev.my-company.com": {
+      "auth": "<some base64>"
+    },
+    "other-internal-registry.dev.my-company.com:5001": {
+      "auth": "<some base64>"
+    },
+    "ghcr.io": {
+      "auth": "<some base64>"
+    },
+  }
+}
+```
+
+Notes:
+
+- Each key will be requested strictly by the `host` in the URL. This `host` may contain a port if the policy module URI has a `host:port` form.
+- This file *only* honors the `auths` key as opposes to the original `docker-config-json` file that contains, for instance, `HttpHeaders`. Keys other than `"auths"` in the toplevel object will be ignored.
+
+# sources-path (`--sources-path`)
+
+The sources file is a YAML file that contains information about valid ways to verify the identity of the remote server (the source). Its format is as follows:
+
+```yaml
+insecure_sources:
+  - local-registry.dev.my-company.com
+  - other-local-registry.dev.my-company.com
+source_authorities:
+  "internal-registry.dev.my-company.com": /local/path/to/internal-registry-dev-mycompany-com.pki
+  "other-internal-registry.dev.my-company.com": /local/path/to/other-internal-registry-dev-mycompany-com.pki
+```
+
+Notes:
+
+- Insecure sources imply a number of retries if the policy cannot be downloaded:
+  - Try to download with TLS and system certificate authorities -- verifying identity of the remote server. If fails,
+  - Try to download with TLS -- not verifying identity of the remote server. If fails,
+  - Try to download without TLS
+- Either `insecure_sources` or `source_authorities` has to be provided. Both can be provided if needed.
+- Each key will be requested strictly by the `host` in the URL. This `host` may contain a port if the policy module URI has a `host:port` form.
+- The certificate and certificate chain can be DER or PEM encoded.
+
+# policies (`--policies`)
