@@ -35,8 +35,14 @@ insecure_sources:
   - local-registry.dev.my-company.com
   - "other-local-registry.dev.my-company.com:5001"
 source_authorities:
-  "internal-registry.dev.my-company.com": /local/path/to/internal-registry-dev-mycompany-com.pki
-  "other-internal-registry.dev.my-company.com:5001": /local/path/to/other-internal-registry-dev-mycompany-com.pki
+  "internal-registry.dev.my-company.com":
+  - path: /local/path/to/internal-registry-dev-mycompany-com.pki
+  "other-internal-registry.dev.my-company.com:5001":
+  - path: /local/path/to/other-internal-registry-dev-mycompany-com.pki
+  - data: |
+      PEM-cert2
+      line1
+      line2
 ```
 
 Notes:
@@ -48,7 +54,8 @@ Notes:
 - Either `insecure_sources` or `source_authorities` has to be provided. Both can be provided if needed.
 - `source_authorities` allow you to provide a specific certificate authority the host can be validated against.
 - Each key will be requested strictly by the `host` in the URL. This `host` may contain a port if the policy module URI has a `host:port` form.
-- The certificate and certificate chain can be DER or PEM encoded. They must be local paths pointing to an existing file that contains the certificate and chain.
+- The certificate and certificate chain can be DER or PEM encoded.
+- The certificate can be read from the local filesystem using the `path` key, or could be embedded into the YAML file using the `data` key.
 
 # policies (`--policies`)
 
