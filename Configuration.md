@@ -36,10 +36,13 @@ insecure_sources:
   - "other-local-registry.dev.my-company.com:5001"
 source_authorities:
   "internal-registry.dev.my-company.com":
-  - path: /local/path/to/internal-registry-dev-mycompany-com.pki
+  - type: Path
+    path: /local/path/to/internal-registry-dev-mycompany-com.pki
   "other-internal-registry.dev.my-company.com:5001":
-  - path: /local/path/to/other-internal-registry-dev-mycompany-com.pki
-  - data: |
+  - type: Path
+    path: /local/path/to/other-internal-registry-dev-mycompany-com.pki
+  - type: Data
+    data: |
       PEM-cert2
       line1
       line2
