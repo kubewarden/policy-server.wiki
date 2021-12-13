@@ -78,3 +78,28 @@ Notes:
 
 - Top level keys refer to the name of the instantiation of a policy. A policy can be repeated multiple times in several instantiations.
 - `settings` is a free form map forwarded to the policy. What settings the policy supports is up to the policy author and to what the policy documents.
+
+# verification (`--verification-path`)
+
+The verification file is a YAML file that contains information for verification of policies via [Sigstore](https://www.sigstore.dev/). Its format is as follows:
+
+```yaml
+---
+verification_keys:
+  key-name-irrelevant: |
+            -----BEGIN PUBLIC KEY-----
+            MBFKHFDGHKIJH0CAQYIKoZIzj0DAQcDQgAEX0HFTtCfTtPmkx5p1RbDE6HJSGAVD
+            BVDF6SKFSF87AASUspkQsN3FO4iyWodCy5j3o0CdIJD/KJHDJFHDFIu6sA==
+            -----END PUBLIC KEY-----
+  another-key: |
+            -----BEGIN PUBLIC KEY-----
+            AUYSDHKJFGSHGSHCAQYIKoZIzj0DAQcDQgAEX0HFTtCfTtPmkx5p1RbtwDE1EVzu
+            wjQs1cCRKb5Pz/yUspkQsN3FO4iyWodCy5j3o0CdIJD/1gvq98pf4IG9tA==
+            -----END PUBLIC KEY-----
+verification_annotations: # optional
+  env: prod
+  foo: bar
+```
+
+- `verification_keys` is a dictionary of Sigstore key names and key values, usually created with [Cosign](https://github.com/sigstore/cosign). Key names are only there for convenience. `policy-server`, if started with `--enable-verification`, will verify the policy images against these public keys.
+- `verification_annotations` is an optional dictionary of signing annotations (metadata that was added to the signature on signing). `policy-server`, if started with `--enable-verification`, will verify the policy images against these annotations if present. The annotations must be verified in all signatures by all keys listed in `verification_keys`.
