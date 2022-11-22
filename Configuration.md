@@ -1,4 +1,4 @@
-Migrated to docs.kubewarden.io
+Migrated to [docs.kubewarden.io](https://docs.kubewarden.io)
 
 See:
 
